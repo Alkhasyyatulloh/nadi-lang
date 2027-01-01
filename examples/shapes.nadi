@@ -1,0 +1,36 @@
+// Algebraic data types + exhaustive pattern matching.
+// Delete any arm and `nadi check` fails with E-MATCH naming the missing variant.
+type Shape = Circle(Int) | Rect(Int, Int) | Dot
+
+fn area(s: Shape) -> Int {
+    match s {
+        Circle(r) => 3 * r * r,
+        Rect(w, h) => w * h,
+        Dot => 0,
+    }
+}
+
+fn describe(s: Shape) -> Text {
+    match s {
+        Circle(r) => "circle r=${r}",
+        Rect(w, h) => "rect ${w}x${h}",
+        Dot => "dot",
+    }
+}
+
+fn main() needs { io } {
+    let shapes = [Circle(2), Rect(6, 7), Dot]
+    let mut total = 0
+    let mut i = 0
+    while i < len(shapes) {
+        print(describe(shapes[i]) + " area=" + str(area(shapes[i])))
+        total = total + area(shapes[i])
+        i = i + 1
+    }
+    print("total area=${total}")
+}
+
+test "areas" {
+    assert(area(Rect(6, 7)) == 42)
+    assert(area(Dot) == 0)
+}

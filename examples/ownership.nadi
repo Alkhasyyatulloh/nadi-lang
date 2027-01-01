@@ -1,0 +1,21 @@
+// Ownership: Text/List/ADT values move; Int/Bool copy.
+// Borrowed parameters (the default) do not move. `move` parameters take
+// ownership. Use-after-move is E-OWN with a `clone` suggestion.
+fn shout(s: Text) -> Text {
+    s + "!"
+}
+
+fn consume(move s: Text) -> Int {
+    len(s)
+}
+
+fn main() needs { io } {
+    let a = "nadi"
+    print(shout(a) + " " + a)
+    let b = clone a
+    print("consumed ${consume(b)} chars, a is still ${a}")
+}
+
+test "borrow then clone" {
+    assert(shout("hey") == "hey!")
+}

@@ -1,0 +1,27 @@
+// The same spec as the Blood/Rust twin in blood-rust-polyglot-starter,
+// expressed in Nadi. Refinements make the preconditions part of the type:
+// per_page can never be 0, so the division needs no defensive branch.
+fn page_count(rows: NonNegative, per_page: Positive) -> Int {
+    (rows + per_page - 1) / per_page
+}
+
+fn pulse_score(views: NonNegative, likes: NonNegative, shares: NonNegative) -> NonNegative {
+    let raw = views / 100 + likes * 3 + shares * 10
+    if raw > 1000 { 1000 } else { raw }
+}
+
+fn main() needs { io } {
+    let pages = page_count(535, 25)
+    let score = pulse_score(41900, 120, 7)
+    print("nadi-pulse pages=${pages} score=${score}")
+}
+
+test "pagination rounds up" {
+    assert(page_count(535, 25) == 22)
+    assert(page_count(0, 25) == 0)
+}
+
+test "pulse score is capped" {
+    assert(pulse_score(41900, 120, 7) == 849)
+    assert(pulse_score(1000000, 1000, 1000) == 1000)
+}

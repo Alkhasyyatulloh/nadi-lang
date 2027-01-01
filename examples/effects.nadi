@@ -1,0 +1,20 @@
+// Typed effects: a function declares what it touches, the checker enforces it.
+// `pure_score` cannot print or read the clock — try it and get E-EFFECT
+// with a suggested fix. Effects propagate through calls.
+fn pure_score(views: NonNegative, likes: NonNegative) -> NonNegative {
+    views / 100 + likes * 3
+}
+
+fn report(score: NonNegative) needs { io } {
+    print("score=${score}")
+}
+
+fn main() needs { io, time } {
+    let score = pure_score(41900, 120)
+    report(score)
+    print("unix time is ${now()}")
+}
+
+test "pure functions stay pure" {
+    assert(pure_score(41900, 120) == 779)
+}
