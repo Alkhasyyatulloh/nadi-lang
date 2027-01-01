@@ -1,0 +1,9 @@
+[package]
+name = "nadi"
+version = "0.1.0"
+edition = "2021"
+description = "Nadi — a small agent-first programming language with typed effects, refinement types, ADT pattern matching and ownership checks. Implemented in std-only Rust."
+license = "MIT"
+
+[profile.release]
+opt-level = 3
